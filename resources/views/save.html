@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechCabal</title>
+    <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css'>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+   
+</head>
+<body class="bg-[#2B1120] text-white max-w-screen overflow-hidden">
+    <header class="flex flex-wrap justify-between items-center gap-4 mb-7 p-4 bg-[#2B1120] border-b border-t border-[#4A3541] sticky top-0 z-50">
+        <div class="text-lg font-extrabold tracking-widest uppercase"><img src="https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2025/11/tc-logo-3-300x67-1.png" width="180" height="40" alt="TechCabal Logo"></div>
+       <nav class="flex flex-wrap gap-4 text-sm">
+            <a href="#" class="no-underline text-inherit">Quick Links</a> |
+            <a href="#" class="no-underline text-inherit">2026 Predictions</a>
+            <a href="#" class="no-underline text-inherit">The Builders' List 2025</a>
+            <a href="#" class="no-underline text-inherit">Calculate</a>
+            <a href="#" class="no-underline text-inherit">Jobs</a>
+       </nav>
+
+       <div class="flex gap-4 items-center">
+        <select name="language" id="language" class="bg-transparent border border-[#4A3541] rounded px-2 py-1 text-white">
+            <option value="en">English</option>
+            <option value="fr">French</option>
+            <option value="es">Spanish</option>
+        </select>
+
+        <p>Search</p>
+        <p>
+<i class="fas fa-bars text-white"></i></p>
+       </div>
+    </header>
+
+    @foreach($posts_limit as $post)
+    <section class="grid grid-cols-5 gap-4 p-8 max-w-[90%] mx-auto">
+      <div class='col-span-3'>
+        <a href="/blogs/{{ $post->id }}" class="no-underline text-white">
+        <img class="w-[600px] h-auto" src="{{ $post->image }}" width='500'>
+        <div class='content'>
+            <h4 class='text-base text-[#EC2913]'>{{ $post->category->name }}</h4>
+          <h1>{{ substr($post->title, 0, 70) }}...</h1>
+          <p class='text-xs text-[#F8FFFF]'>{{ $post->author }} | {{ $post->created_at->format('F j, Y') }}</p>
+        </a>  
+        </div>
+      </div>
+       @endforeach
+      <div class='col-span-2 -ml-4'>
+        @foreach($side_posts as $side_post)
+         
+        <div class='flex gap-4 mb-4'>
+            <a href="/blogs/{{ $side_post->id }}" class="no-underline text-white">
+            <img class="w-[250px] h-40 align-middle mb-4" src="{{ $side_post->image }}" > 
+            <div class='inline-block ml-4 align-middle'>
+            <h4 class='text-base text-[#EC2913]'>{{ $side_post->category->name }}</h4>
+            <div class='w-[250px]'>
+            <h3 class='text-xl mt-1'>{{ substr($side_post->title, 0, 60) }}...</h3>
+            </div>
+            <p class='text-xs text-[#F8FFFF]'>{{$side_post->author}} | {{$side_post->created_at->format('F j, Y') }}</p>
+            </a>
+            </div>
+        </div>
+      
+        @endforeach
+      </div>
+    </section>
+
+    <section class='grid grid-cols-7 gap-4 mt-9 p-8'>
+        
+        <div class='col-span-5 grid grid-cols-3 gap-4'>
+            @foreach($posts as $post)
+           <div>
+            <a href="/blogs/{{ $post->id }}" class="no-underline text-white">
+             <img class="w-[250px] h-[150px]" src="{{ $post->image }}" >
+             <div class='w-[250px]'>
+            <h4 class='text-base text-[#EC2913]'>{{ $post->category->name }}</h4>
+            <h3 class='text-xl mt-1'>{{ substr($post->title, 0, 30) }}...</h3>
+            <p class='text-xs text-[#F8FFFF]'>{{$post->author}} | {{$post->created_at->format('F j, Y') }}</p>
+             </a>
+             </div>
+           
+           </div>
+            @endforeach
+        </div>
+        <div class='col-span-2'>
+            <form class='flex flex-col gap-3 border border-gray-300 rounded-2xl p-8 bg-[#FFE1DA] h-full'>
+                <h2 class='text-2xl mb-3 text-gray-900'>Get the best African tech newsletters in your inbox</h2>
+                <input type="text" id="name" name="name" placeholder="Enter your first name" class="p-2 border border-gray-300 rounded-lg text-sm">
+                <input type="email" id="email" name="email" placeholder="Email address" class="p-2 border border-gray-300 rounded-lg text-sm">
+                <select class='p-2 border border-gray-300 rounded-lg text-sm bg-white text-gray-900'>
+                    <option value='Select your country'>Select your country</option>
+                   <option value='Nigeria'>Nigeria</option>
+                     <option value='Ghana'>Ghana</option>
+                        <option value='Kenya'>Kenya</option>
+                         <option value='South Africa'>South Africa</option>
+                          <option value='Egypt'>Egypt</option>
+                </select>
+
+                <select class='p-2 border border-gray-300 rounded-lg text-sm bg-white text-gray-900'>
+                   <option value='Select your gender'>Select your gender</option>
+                    <option value='Male'>Male</option>
+                    <option value='Female'>Female</option>
+                    <option value='Other'>Other</option>
+                </select>
+
+                <div class='grid grid-cols-4 grid-rows-2'>
+                    <input type="checkbox" id="consent" name="consent">
+                    <label for="consent" class="text-sm text-gray-900 inline -ml-10 cursor-pointer"> TC Daily</label>
+
+                    <input type="checkbox" id="consent2" name="consent2">
+                    <label for="consent2" class="text-sm text-gray-900 inline -ml-10 cursor-pointer">Next wave</label>
+
+                    <input type="checkbox" id="consent3" name="consent3">
+                    <label for="consent3" class="text-sm text-gray-900 inline -ml-10 cursor-pointer">Entering Tech</label>
+                </div>
+                <button class='p-2 border-0 rounded-lg bg-[#EC2913] text-white text-sm cursor-pointer' type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+    <h3 class='text-xl ml-4 mb-4 mt-8 text-[#EC2913]'>Latest Articles</h3>
+
+<section class="bg-[#FFE1DA] w-[70%] border border-gray-300 rounded-2xl ml-4 mb-8">
+    <h2 class='text-[#EC2913] ml-4 p-1'>Press Room</h2>
+ <section class='grid grid-cols-3 gap-4 mt-9 p-5 text-gray-900'>
+      
+        @foreach($posts as $post)
+        @if ($post->category->name == 'Partner')
+        <div>
+            <a href="/blogs/{{ $post->id }}" class="no-underline text-gray-900">
+                <img class="rounded-[10px]" src="{{ $post->image }}" width='270' height='150'>
+                <h5 class='text-base text-[#EC2913]'>{{ $post->category->name }}</h5>
+                 <div class=''>
+                <h4>{{ substr($post->title, 0, 70) }}...</h4>
+                 </div>
+                <p class='text-xs text-gray-900'>{{ $post->author }} | {{ $post->created_at->format('F j, Y') }}</p>
+            </a>
+        </div>
+      @endif
+        @endforeach
+    </section>
+</section>
+   
+
+    <!-- Startup -->
+     <h3 class='text-[#EC2913] ml-12 mt-24 mb-16'>Startup</h3>
+
+    
+    <section class="grid grid-rows-2 w-[70%] gap-8 mt-8 mb-16 ml-4 p-4 border-b border-[#4A3541]">
+        <div class="flex gap-4">
+            @foreach ($find_post as $post)
+          <a href="/blogs/{{ $post->id }}" class="no-underline text-white">
+                <img class='w-[600px] h-auto' src="{{$post->image}}" alt="">
+                <div>
+                    <h4 class='text-base text-[#EC2913]'>{{ $post->category->name }}</h4>
+                    <h5 class='text-xl mt-1'>{{ substr($post->title, 0, 50) }}...</h5>
+                     <p class='text-xs text-[#F8FFFF]'>{{$post->author}} | {{$post->created_at->format('F j, Y') }}</p>
+                </div>
+               </a>
+            @endforeach
+           
+        </div>
+
+       
+        <div class="">
+
+             <div class='grid grid-cols-3 gap-4'>
+            @foreach($find_side_post as $post)
+           
+           <div>
+            <a href="/blogs/{{ $post->id }}" class="no-underline text-white">
+             <img class="w-[250px] h-[150px]" src="{{ $post->image }}" >
+             <div class='w-[250px]'>
+            <h4 class='text-base text-[#EC2913]'>{{ $post->category->name }}</h4>
+            <h3 class='text-xl mt-1'>{{ substr($post->title, 0, 40) }}...</h3>
+            <p class='text-xs text-[#F8FFFF]'>{{$post->author}} | {{$post->created_at->format('F j, Y') }}</p>
+             </a> 
+             </div>
+          
+           </div>
+         
+            @endforeach
+        </div>
+
+        </div>
+
+        <a href="/category/{{$category->id}}" class="no-underline"><h3 class="text-[#EC2913] ml-4 mt-8 mb-8">MORE STARTUP <img src="https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2026/01/tc2-more.png" alt="" width='25' height='25' class='inline align-middle ml-2'></h3></a>
+    </section>
+
+
+    <!-- FinTech -->
+     <h3 class='text-[#EC2913] ml-12 mt-24 mb-16'>FinTech</h3>
+         <section class="grid grid-rows-2 w-[70%] gap-8 mt-8 mb-16 ml-4 p-4 border-b border-[#4A3541]">
+        <div class="flex gap-4">
+            @foreach ($find_post2 as $post)
+          <a href="/blogs/{{ $post->id }}" class="no-underline text-white">
+                <img class='w-[600px] h-auto' src="{{$post->image}}" alt="">
+                <div>
+                    <h4 class='text-base text-[#EC2913]'>{{ $post->category->name }}</h4>
+                    <h5 class='text-xl mt-1'>{{ substr($post->title, 0, 50) }}...</h5>
+                     <p class='text-xs text-[#F8FFFF]'>{{$post->author}} | {{$post->created_at->format('F j, Y') }}</p>
+                </div>
+                 </a>
+            @endforeach
+           
+        </div>
+
+       
+        <div class="">
+
+             <div class='grid grid-cols-3 gap-4'>
+               
+            @foreach($find_side_post2 as $post)
+          
+           <div>
+            <a href="/blogs/{{ $post->id }}" class="no-underline text-white">
+             <img class="w-[250px] h-[150px]" src="{{ $post->image }}" >
+             <div class='w-[250px]'>
+            <h4 class='text-base text-[#EC2913]'>{{ $post->category->name }}</h4>
+            <h3 class='text-xl mt-1'>{{ substr($post->title, 0, 40) }}...</h3>
+            <p class='text-xs text-[#F8FFFF]'>{{$post->author}} | {{$post->created_at->format('F j, Y') }}</p>
+             </a>
+             </div>
+          
+           </div>
+           
+            @endforeach
+        </div>
+
+        </div>
+
+        <a href="/category/{{$category2->id}}" class="no-underline"><h3 class="text-[#EC2913] ml-4 mt-8 mb-8">MORE FINTECH <img src="https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2026/01/tc2-more.png" alt="" width='25' height='25' class='inline align-middle ml-2'></h3></a>
+    </section>
+
+   <!-- Banking -->
+     <h3 class='text-[#EC2913] ml-12 mt-24 mb-16'>Banking</h3>
+         <section class="grid grid-rows-2 w-[70%] gap-8 mt-8 mb-16 ml-4 p-4 border-b border-[#4A3541]">
+        <div class="flex gap-4">
+            @foreach ($find_post3 as $post)
+            <a href="/blogs/{{ $post->id }}" class="no-underline text-white">
+            
+                <img class='w-[600px] h-auto' src="{{$post->image}}" alt="">
+                <div>
+                    <h4 class='text-base text-[#EC2913]'>{{ $post->category->name }}</h4>
+                    <h5 class='text-xl mt-1'>{{ substr($post->title, 0, 50) }}...</h5>
+                     <p class='text-xs text-[#F8FFFF]'>{{$post->author}} | {{$post->created_at->format('F j, Y') }}</p>
+                </div>
+                </a>
+            @endforeach
+           
+        </div>
+
+       
+        <div class="">
+
+             <div class='grid grid-cols-3 gap-4'>
+               
+            @foreach($find_side_post3 as $post)
+            
+           <div>
+            <a href="/blogs/{{ $post->id }}" class="no-underline text-white">
+             <img class="w-[250px] h-[150px]" src="{{ $post->image }}" >
+             <div class='w-[250px]'>
+            <h4 class='text-base text-[#EC2913]'>{{ $post->category->name }}</h4>
+            <h3 class='text-xl mt-1'>{{ substr($post->title, 0, 40) }}...</h3>
+            <p class='text-xs text-[#F8FFFF]'>{{$post->author}} | {{$post->created_at->format('F j, Y') }}</p>
+             </a>
+             </div>
+          
+           </div>
+          
+            @endforeach
+        </div>
+
+        </div>
+
+        <a href="/category/{{$category3->id}}" class="no-underline"><h3 class="text-[#EC2913] ml-4 mt-8 mb-8">MORE BANKING <img src="https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2026/01/tc2-more.png" alt="" width='25' height='25' class='inline align-middle ml-2'></h3></a>
+    </section>
+
+    
+
+    <!-- Companies -->
+     <h3 class='text-[#EC2913] ml-12 mt-24 mb-16'>Companies</h3>
+         <section class="grid grid-rows-2 w-[70%] gap-8 mt-8 mb-16 ml-4 p-4 border-b border-[#4A3541]">
+        <div class="flex gap-4">
+            @foreach ($find_post4 as $post)
+          <a href="/blogs/{{ $post->id }}" class="no-underline text-white">
+                <img class='w-[600px] h-auto' src="{{$post->image}}" alt="">
+                <div>
+                    <h4 class='text-base text-[#EC2913]'>{{ $post->category->name }}</h4>
+                    <h5 class='text-xl mt-1'>{{ substr($post->title, 0, 50) }}...</h5>
+                     <p class='text-xs text-[#F8FFFF]'>{{$post->author}} | {{$post->created_at->format('F j, Y') }}</p>
+                </div>
+                 </a>
+            @endforeach
+           
+        </div>
+
+       
+        <div class="">
+
+             <div class='grid grid-cols-3 gap-4'>
+               
+            @foreach($find_side_post4 as $post)
+          
+           <div>
+            <a href="/blogs/{{ $post->id }}" class="no-underline text-white">
+             <img class="w-[250px] h-[150px]" src="{{ $post->image }}" >
+             <div class='w-[250px]'>
+            <h4 class='text-base text-[#EC2913]'>{{ $post->category->name }}</h4>
+            <h3 class='text-xl mt-1'>{{ substr($post->title, 0, 40) }}...</h3>
+            <p class='text-xs text-[#F8FFFF]'>{{$post->author}} | {{$post->created_at->format('F j, Y') }}</p>
+             </a>
+             </div>
+          
+           </div>
+           
+            @endforeach
+        </div>
+
+        </div>
+
+        <a href="/category/{{$category4->id}}" class="no-underline"><h3 class="text-[#EC2913] ml-4 mt-8 mb-8">MORE COMPANIES <img src="https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2026/01/tc2-more.png" alt="" width='25' height='25' class='inline align-middle ml-2'></h3></a>
+    </section>
+     
+
+
+    <!-- Features -->
+     <h3 class='text-[#EC2913] ml-12 mt-24 mb-16'>Features</h3>
+         <section class="grid grid-rows-2 w-[70%] gap-8 mt-8 mb-16 ml-4 p-4 border-b border-[#4A3541]">
+        <div class="flex gap-4">
+            @foreach ($find_post5 as $post)
+           <a href="/blogs/{{ $post->id }}" class="no-underline text-white">
+                <img class='w-[600px] h-auto' src="{{$post->image}}" alt="">
+                <div>
+                    <h4 class='text-base text-[#EC2913]'>{{ $post->category->name }}</h4>
+                    <h5 class='text-xl mt-1'>{{ substr($post->title, 0, 50) }}...</h5>
+                     <p class='text-xs text-[#F8FFFF]'>{{$post->author}} | {{$post->created_at->format('F j, Y') }}</p>
+                </div>
+            @endforeach
+           </a>
+        </div>
+
+       
+        <div class="">
+
+             <div class='grid grid-cols-3 gap-4'>
+               
+            @foreach($find_side_post5 as $post)
+           
+           <div>
+            <a href="/blogs/{{ $post->id }}" class="no-underline text-white">
+             <img class="w-[250px] h-[150px]" src="{{ $post->image }}" >
+             <div class='w-[250px]'>
+            <h4 class='text-base text-[#EC2913]'>{{ $post->category->name }}</h4>
+            <h3 class='text-xl mt-1'>{{ substr($post->title, 0, 40) }}...</h3>
+            <p class='text-xs text-[#F8FFFF]'>{{$post->author}} | {{$post->created_at->format('F j, Y') }}</p>
+             </a>
+             </div>
+          
+           </div>
+         
+            @endforeach
+        </div>
+
+        </div>
+
+        <a href="/category/{{$category5->id}}" class="no-underline"><h3 class="text-[#EC2913] ml-4 mt-8 mb-8">MORE FEATURES <img src="https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2026/01/tc2-more.png" alt="" width='25' height='25' class='inline align-middle ml-2'></h3></a>
+    </section>
+     
+
+    <div class="flex justify-center mb-16">
+        <img src="https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2026/03/large_newsletter_banner.jpg" alt="">
+    </div>
+
+
+    <footer class="flex justify-between p-20 bg-black">
+        <div>
+            <img src='https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2025/11/tc-logo-3-300x67-1.png' width='180' height='40' alt='TechCabal Logo'>
+            <p class='text-gray-600'>
+                TechCabal is a future-focused publication that speaks to African innovation and technology in depth
+            </p>
+        </div>
+        <div>
+            <h4 class='text-xl text-[#EC2913] mb-4'>Follow us</h4>
+           
+                <i class='fa-brands fa-twitter text-2xl text-[#EC2913] mr-4 cursor-pointer'></i>
+                <i class='fa-brands fa-linkedin text-2xl text-[#EC2913] mr-4 cursor-pointer'></i>
+                <i class='fa-brands fa-tiktok text-2xl text-[#EC2913] mr-4 cursor-pointer'></i>
+                <i class='fa-brands fa-whatsapp text-2xl text-[#EC2913] mr-4 cursor-pointer'></i>
+                <i class='fa-brands fa-facebook text-2xl text-[#EC2913] mr-4 cursor-pointer'></i>
+                <i class='fa-brands fa-instagram text-2xl text-[#EC2913] mr-4 cursor-pointer'></i>
+               
+             
+               <div class='flex gap-4 mt-2.5'>
+                 <img class='w-12 h-auto inline' src='https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2026/03/bcm-logo@2x.png'>
+                  <p class='text-gray-600'>Copyright ©2025. All rights reserved. Privacy & Terms.</p>
+               </div>
+        </div>
+    </footer>
+
+    <!-- Menu Overlay -->
+    <div class="menu-overlay" id="menuOverlay">
+        <span class="menu-close" id="closeMenu">&#x2715;</span>
+
+        <div class="menu-content">
+
+            <!-- LEFT: logo / search / toggle / socials -->
+            <div class="menu-left">
+                <img src="https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2025/11/tc-logo-3-300x67-1.png"
+                     width="180" height="40" alt="TechCabal Logo" class="menu-logo">
+
+                <p class="menu-search-label">Search</p>
+                <div class="menu-search-box">
+                    <input type="text" placeholder="" id="menuSearchInput">
+                    <i class="fas fa-search menu-search-icon"></i>
+                </div>
+
+                <div class="theme-toggle" id="themeToggle">
+                    <div class="toggle-icon active" id="dark">
+                        <img src="https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2026/03/moon.png" alt="Dark mode" width="16" height="16">
+                    </div>
+                    <div class="toggle-icon" id="light">
+                        <img src="https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2026/03/sun.png" alt="Light mode" width="16" height="16">
+                    </div>
+                </div>
+
+                <hr class="menu-divider">
+
+                <div class="menu-socials-container">
+                    <span class="menu-follow-us">Follow us</span>
+                    <div class="menu-socials">
+                        <svg width="16" height="16" viewBox="0 0 24 24" aria-label="X / Twitter">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                        <i class="fa-brands fa-linkedin"></i>
+                        <i class="fa-brands fa-tiktok"></i>
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <i class="fa-brands fa-facebook"></i>
+                        <i class="fa-brands fa-instagram"></i>
+                        <i class="fa-brands fa-youtube"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: nav columns + bottom links -->
+            <div class="menu-right">
+                <div class="menu-links-grid">
+
+                    <!-- Column 1: Flagships -->
+                    <div class="menu-column">
+                        <span class="menu-col-title">Flagships</span>
+                        <ul class="menu-list">
+                            <li><a href="#">Ask An Investor</a></li>
+                            <li><a href="#">Center Stage</a></li>
+                            <li><a href="#">My Life In Tech</a></li>
+                            <li><a href="#">Factsheet</a></li>
+                            <li><a href="#">Digital Nomads</a></li>
+                            <li><a href="#">The BackEnd</a></li>
+                            <li><a href="#">Web3</a></li>
+                            <li><a href="#">Quick Fire</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 2: Newsletters -->
+                    <div class="menu-column">
+                        <span class="menu-col-title">Newsletters</span>
+                        <ul class="menu-list">
+                            <li><a href="#">TC Daily</a></li>
+                            <li><a href="#">Entering Tech</a></li>
+                            <li><a href="#">The Next Wave</a></li>
+                            <li><a href="#">TC Weekender</a></li>
+                            <li><a href="#">Francophone Weekly</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 3: standalone links -->
+                    <div class="menu-column highlighted-column">
+                        <a href="#" class="menu-col-title">Events</a>
+                        <a href="#" class="menu-col-title">Reports</a>
+                        <a href="#" class="menu-col-title">TC Insights</a>
+                        <a href="#" class="menu-col-title">Video</a>
+                    </div>
+
+                </div>
+
+                <!-- <hr class="menu-right-divider"> -->
+
+                <div class="menu-bottom-links">
+                    <a href="#">About</a>
+                    <a href="#">Advertise</a>
+                    <a href="#">Tech Women Lagos</a>
+                    <a href="#">Editorial Policies</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+   
+</body>
+</html>

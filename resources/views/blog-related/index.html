@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        WapiPay, a Kenyan remittance startup, has secured regulatory approval to launch in Jamaica, marking its entry into the Caribbean and a push into one of the world’s most remittance-dependent regions. 
+        <br>
+         <br>
+        The Bank of Jamaica’s approval will allow the Nairobi-based cross-border payments company to begin operations through a partnership with <span style="color: #EC2913">Money Services Limited (JNMS)</span> , a Jamaican payments services company. 
+        <br>
+         <br>
+        The deal will enable WapiPay to facilitate transfers between Africa, Asia, and the Caribbean, targeting both diaspora remittances and trade-linked payments. The Jamaican entry could place WapiPay in a competitive segment of global finance that supports money flows into small and open economies in the emerging markets, marking the first entry by a Kenyan fintech into the Caribbean and signalling a trend towards South-South payment corridors. 
+        <br>
+         <br>
+        “Our entry into the Jamaican market reinforces our commitment to regulatory excellence and building a robust financial infrastructure that connects the Global South,” WapiPay co-founder Paul Ndichu told TechCabal on Wednesday. 
+        <br>
+         <br>
+        <h2>A remittance-heavy market</h2> The Caribbean’s financial system is supported by remittances, <span style="color: #EC2913">which flow into household consumption, foreign exchange reserves </span>, and small and medium enterprises (SMEs). Jamaica leads the region, with remittances accounting for <span style="color: #EC2913">15% of its gross domestic product (GDP)</span>. 
+        <br>
+         <br>
+        In 2025, <span style="color: #EC2913">net inflows reached $2.5 billion, a 4% increase from 2025, with 68% </span>coming from the United States, the United Kingdom, and Canada. WapiPay’s expansion into Jamaica builds on a model it has been refining closer to home, one that treats remittances as financial infrastructure. 
+        <br>
+         <br>
+        Founded in 2019 by twins Eddie Ndichu and Paul Ndichu, the company initially focused on facilitating payments between Africa and Asia, targeting traders and small businesses moving goods across those corridors. But in recent months, it has also begun to push deeper into the financial services that sit atop those transactions. 
+        <br>
+         <br>
+        In February, WapiPay launched a credit scoring tool to help Kenyan financial institutions use diaspora remittance flows as historical data for lending decisions. 
+        <br>
+         <br>
+        The tool allows lenders to treat regular inflows from abroad as income—something traditional credit models have largely ignored—potentially expanding loan access for millions of households. Remittances to Kenya crossed $5 billion in 2025, making them one of the country’s largest sources of foreign exchange. Most of that money is still treated as consumption support rather than a credit basis, with about 80% going to immediate household needs such as food, rent, and school fees.
+    </div>
+</body>
+</html>
+
+
+ <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var menuOverlay = document.getElementById("menuOverlay");
+            var openMenuBtn = document.querySelector(".fa-bars");
+            if (openMenuBtn) {
+                var container = openMenuBtn.parentElement;
+                container.style.cursor = "pointer";
+                container.addEventListener("click", function() {
+                    menuOverlay.style.display = "block";
+                });
+            }
+            var closeMenuBtn = document.getElementById("closeMenu");
+            if (closeMenuBtn) {
+                closeMenuBtn.addEventListener("click", function() {
+                    menuOverlay.style.display = "none";
+                });
+            }
+        });
+
+        const light = document.getElementById('light');
+        const dark = document.getElementById('dark');
+
+        const header = document.getElementById('header');
+
+        // const focus = documet.getElementByClassName('toggle-icon')
+
+        light.addEventListener('click', () => {
+            document.body.classList.add('light');
+            header.style.backgroundColor = 'white';
+            header.style.color = 'black';
+          
+            document.body.classList.remove('dark');
+            //light.style.active.backgroundColor = 'white';
+        });
+
+        dark.addEventListener('click', () => {
+            document.body.classList.add('dark');
+           header.style.backgroundColor = '#2B1120';
+           header.style.color = 'white';
+            document.body.classList.remove('light');
+           
+        });
+    </script>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechCabal</title>
+    <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css'>
+    <style>
+        :root {
+            --page-bg: #2B1120;
+            --border-dark: #4A3541;
+            --accent: #EC2913;
+            --light-panel: #FFE1DA;
+            --near-white: #F8FFFF;
+            --gray-300: #d1d5db;
+            --gray-600: #4b5563;
+            --gray-900: #111827;
+        }
+
+        * { box-sizing: border-box; }
+
+        body.site-body {
+            margin: 0;
+            max-width: 100vw;
+            overflow: hidden;
+            background: var(--page-bg);
+            color: #fff;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+            padding: 1rem;
+            background: var(--page-bg);
+            border-top: 1px solid var(--border-dark);
+            border-bottom: 1px solid var(--border-dark);
+        }
+
+        .site-logo { font-size: 1.125rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+        .main-nav, .header-actions, .story-row, .category-feature, .banner-wrap, .site-footer, .footer-brand-row { display: flex; }
+        .main-nav { flex-wrap: wrap; gap: 1rem; font-size: 0.875rem; }
+        .header-actions { align-items: center; gap: 1rem; }
+        .language-select { padding: 0.25rem 0.5rem; color: #fff; background: transparent; border: 1px solid var(--border-dark); border-radius: 0.25rem; }
+        .menu-icon { color: #fff; }
+        .link-white, .link-dark, .more-link { text-decoration: none; }
+        .link-white { color: #fff; }
+        .link-dark { color: var(--gray-900); }
+
+        .top-stories { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; width: 90%; max-width: 90%; margin: 0 auto; padding: 2rem; }
+        .main-story { grid-column: span 3; }
+        .side-stories { grid-column: span 2; margin-left: -1rem; }
+        .main-story-image, .category-feature-image { width: 600px; height: auto; }
+        .story-row { gap: 1rem; margin-bottom: 1rem; }
+        .side-story-image { width: 250px; height: 10rem; margin-bottom: 1rem; vertical-align: middle; }
+        .side-story-content { display: inline-block; margin-left: 1rem; vertical-align: middle; }
+        .story-width, .post-width { width: 250px; }
+
+        .category-label, .section-title, .press-title, .more-heading, .footer-heading, .footer-social-icon { color: var(--accent); }
+        .category-label { font-size: 1rem; }
+        .meta, .newsletter-field, .newsletter-select, .newsletter-check-label, .subscribe-button, .press-meta { font-size: 0.75rem; }
+        .meta { color: var(--near-white); }
+        .story-title, .post-title, .category-feature-title { margin-top: 0.25rem; font-size: 1.25rem; }
+
+        .content-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1rem; margin-top: 2.25rem; padding: 2rem; }
+        .posts-grid { grid-column: span 5; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+        .post-image, .category-card-image { width: 250px; height: 150px; }
+        .newsletter-wrap { grid-column: span 2; }
+        .newsletter-form { display: flex; flex-direction: column; gap: 0.75rem; height: 100%; padding: 2rem; background: var(--light-panel); border: 1px solid var(--gray-300); border-radius: 1rem; }
+        .newsletter-title { margin-bottom: 0.75rem; color: var(--gray-900); font-size: 1.5rem; }
+        .newsletter-field, .newsletter-select { padding: 0.5rem; border: 1px solid var(--gray-300); border-radius: 0.5rem; }
+        .newsletter-select { color: var(--gray-900); background: #fff; }
+        .newsletter-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+        .newsletter-check-label { display: inline; margin-left: -2.5rem; color: var(--gray-900); cursor: pointer; }
+        .subscribe-button { padding: 0.5rem; color: #fff; background: var(--accent); border: 0; border-radius: 0.5rem; cursor: pointer; }
+
+        .latest-title { margin: 2rem 0 1rem 1rem; color: var(--accent); font-size: 1.25rem; }
+        .press-room { width: 70%; margin: 0 0 2rem 1rem; background: var(--light-panel); border: 1px solid var(--gray-300); border-radius: 1rem; }
+        .press-title { margin-left: 1rem; padding: 0.25rem; }
+        .press-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2.25rem; padding: 1.25rem; color: var(--gray-900); }
+        .press-image { border-radius: 10px; }
+        .press-meta { color: var(--gray-900); }
+
+        .section-title { margin: 6rem 0 4rem 3rem; }
+        .category-section { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 2rem; width: 70%; margin: 2rem 0 4rem 1rem; padding: 1rem; border-bottom: 1px solid var(--border-dark); }
+        .category-feature { gap: 1rem; }
+        .category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+        .more-link { color: inherit; }
+        .more-heading { margin: 2rem 0 2rem 1rem; }
+        .more-icon { display: inline; margin-left: 0.5rem; vertical-align: middle; }
+
+        .banner-wrap { justify-content: center; margin-bottom: 4rem; }
+        .site-footer { justify-content: space-between; padding: 5rem; background: #000; }
+        .footer-text, .copyright { color: var(--gray-600); }
+        .footer-heading { margin-bottom: 1rem; font-size: 1.25rem; }
+        .footer-social-icon { margin-right: 1rem; font-size: 1.5rem; cursor: pointer; }
+        .footer-brand-row { gap: 1rem; margin-top: 0.625rem; }
+        .bcm-logo { display: inline; width: 3rem; height: auto; }
+
+        .menu-overlay { position: fixed; inset: 0; z-index: 100; display: none; padding: 2rem; overflow-y: auto; color: #fff; background: var(--page-bg); }
+        .menu-overlay.active { display: block; }
+        .menu-close { position: absolute; top: 1.5rem; right: 1.5rem; font-size: 1.75rem; cursor: pointer; }
+        .menu-content { display: grid; grid-template-columns: minmax(220px, 320px) 1fr; gap: 3rem; max-width: 1100px; margin: 4rem auto 0; }
+        .menu-left, .menu-right, .menu-column, .highlighted-column { display: flex; flex-direction: column; }
+        .menu-left { gap: 1.25rem; }
+        .menu-search-label, .menu-follow-us { color: var(--accent); font-weight: 700; }
+        .menu-search-box { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border: 1px solid var(--border-dark); }
+        .menu-search-box input { flex: 1; color: #fff; background: transparent; border: 0; outline: 0; }
+        .theme-toggle { display: flex; width: max-content; overflow: hidden; border: 1px solid var(--border-dark); border-radius: 999px; }
+        .toggle-icon { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; cursor: pointer; }
+        .toggle-icon.active { background: var(--accent); }
+        .menu-divider { width: 100%; border: 0; border-top: 1px solid var(--border-dark); }
+        .menu-socials-container, .menu-socials { display: flex; align-items: center; gap: 1rem; }
+        .menu-socials svg, .menu-socials i { fill: currentColor; color: var(--accent); }
+        .menu-links-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+        .menu-col-title { margin-bottom: 1rem; color: var(--accent); font-weight: 700; text-decoration: none; }
+        .menu-list { display: grid; gap: 0.75rem; padding: 0; margin: 0; list-style: none; }
+        .menu-list a, .menu-bottom-links a { color: #fff; text-decoration: none; }
+        .highlighted-column { gap: 1rem; }
+        .menu-bottom-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 3rem; }
+
+        @media (max-width: 900px) {
+            body.site-body { overflow-x: hidden; overflow-y: auto; }
+            .top-stories, .content-grid, .press-grid, .category-grid, .menu-content, .menu-links-grid { grid-template-columns: 1fr; }
+            .main-story, .side-stories, .posts-grid, .newsletter-wrap { grid-column: auto; }
+            .side-stories { margin-left: 0; }
+            .press-room, .category-section { width: calc(100% - 2rem); }
+            .story-row, .category-feature, .site-footer, .footer-brand-row { flex-direction: column; }
+            .main-story-image, .category-feature-image, .side-story-image, .post-image, .category-card-image, .story-width, .post-width { width: 100%; max-width: 600px; }
+            .side-story-image, .post-image, .category-card-image { height: auto; }
+            .newsletter-options { grid-template-columns: 1fr 1fr; row-gap: 0.5rem; }
+            .newsletter-check-label { margin-left: 0; }
+        }
+    </style>
+</head>
+<body class="site-body">
+    <header class="site-header">
+        <div class="site-logo"><img src="https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2025/11/tc-logo-3-300x67-1.png" width="180" height="40" alt="TechCabal Logo"></div>
+       <nav class="main-nav">
+            <a href="#" class="link-white">Quick Links</a> |
+            <a href="#" class="link-white">2026 Predictions</a>
+            <a href="#" class="link-white">The Builders' List 2025</a>
+            <a href="#" class="link-white">Calculate</a>
+            <a href="#" class="link-white">Jobs</a>
+       </nav>
+
+       <div class="header-actions">
+        <select name="language" id="language" class="language-select">
+            <option value="en">English</option>
+            <option value="fr">French</option>
+            <option value="es">Spanish</option>
+        </select>
+
+        <p>Search</p>
+        <p>
+<i class="fas fa-bars menu-icon"></i></p>
+       </div>
+    </header>
+
+    @foreach($posts_limit as $post)
+    <section class="top-stories">
+      <div class='main-story'>
+        <a href="/blogs/{{ $post->id }}" class="link-white">
+        <img class="main-story-image" src="{{ $post->image }}" width='500'>
+        <div>
+            <h4 class='category-label'>{{ $post->category->name }}</h4>
+          <h1>{{ substr($post->title, 0, 70) }}...</h1>
+          <p class='meta'>{{ $post->author }} | {{ $post->created_at->format('F j, Y') }}</p>
+        </a>  
+        </div>
+      </div>
+       @endforeach
+      <div class='side-stories'>
+        @foreach($side_posts as $side_post)
+         
+        <div class='story-row'>
+            <a href="/blogs/{{ $side_post->id }}" class="link-white">
+            <img class="side-story-image" src="{{ $side_post->image }}" > 
+            <div class='side-story-content'>
+            <h4 class='category-label'>{{ $side_post->category->name }}</h4>
+            <div class='story-width'>
+            <h3 class='story-title'>{{ substr($side_post->title, 0, 60) }}...</h3>
+            </div>
+            <p class='meta'>{{$side_post->author}} | {{$side_post->created_at->format('F j, Y') }}</p>
+            </a>
+            </div>
+        </div>
+      
+        @endforeach
+      </div>
+    </section>
+
+    <section class='content-grid'>
+        
+        <div class='posts-grid'>
+            @foreach($posts as $post)
+           <div>
+            <a href="/blogs/{{ $post->id }}" class="link-white">
+             <img class="post-image" src="{{ $post->image }}" >
+             <div class='story-width'>
+            <h4 class='category-label'>{{ $post->category->name }}</h4>
+            <h3 class='story-title'>{{ substr($post->title, 0, 30) }}...</h3>
+            <p class='meta'>{{$post->author}} | {{$post->created_at->format('F j, Y') }}</p>
+             </a>
+             </div>
+           
+           </div>
+            @endforeach
+        </div>
+        <div class='newsletter-wrap'>
+            <form class='newsletter-form'>
+                <h2 class='newsletter-title'>Get the best African tech newsletters in your inbox</h2>
+                <input type="text" id="name" name="name" placeholder="Enter your first name" class="newsletter-field">
+                <input type="email" id="email" name="email" placeholder="Email address" class="newsletter-field">
+                <select class='newsletter-select'>
+                    <option value='Select your country'>Select your country</option>
+                   <option value='Nigeria'>Nigeria</option>
+                     <option value='Ghana'>Ghana</option>
+                        <option value='Kenya'>Kenya</option>
+                         <option value='South Africa'>South Africa</option>
+                          <option value='Egypt'>Egypt</option>
+                </select>
+
+                <select class='newsletter-select'>
+                   <option value='Select your gender'>Select your gender</option>
+                    <option value='Male'>Male</option>
+                    <option value='Female'>Female</option>
+                    <option value='Other'>Other</option>
+                </select>
+
+                <div class='newsletter-options'>
+                    <input type="checkbox" id="consent" name="consent">
+                    <label for="consent" class="newsletter-check-label"> TC Daily</label>
+
+                    <input type="checkbox" id="consent2" name="consent2">
+                    <label for="consent2" class="newsletter-check-label">Next wave</label>
+
+                    <input type="checkbox" id="consent3" name="consent3">
+                    <label for="consent3" class="newsletter-check-label">Entering Tech</label>
+                </div>
+                <button class='subscribe-button' type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+    <h3 class='latest-title'>Latest Articles</h3>
+
+<section class="press-room">
+    <h2 class='press-title'>Press Room</h2>
+ <section class='press-grid'>
+      
+        @foreach($posts as $post)
+        @if ($post->category->name == 'Partner')
+        <div>
+            <a href="/blogs/{{ $post->id }}" class="link-dark">
+                <img class="press-image" src="{{ $post->image }}" width='270' height='150'>
+                <h5 class='category-label'>{{ $post->category->name }}</h5>
+                 <div>
+                <h4>{{ substr($post->title, 0, 70) }}...</h4>
+                 </div>
+                <p class='press-meta'>{{ $post->author }} | {{ $post->created_at->format('F j, Y') }}</p>
+            </a>
+        </div>
+      @endif
+        @endforeach
+    </section>
+</section>
+   
+
+    <!-- Startup -->
+     <h3 class='section-title'>Startup</h3>
+
+    
+    <section class="category-section">
+        <div class="category-feature">
+            @foreach ($find_post as $post)
+          <a href="/blogs/{{ $post->id }}" class="link-white">
+                <img class='category-feature-image' src="{{$post->image}}" alt="">
+                <div>
+                    <h4 class='category-label'>{{ $post->category->name }}</h4>
+                    <h5 class='story-title'>{{ substr($post->title, 0, 50) }}...</h5>
+                     <p class='meta'>{{$post->author}} | {{$post->created_at->format('F j, Y') }}</p>
+                </div>
+               </a>
+            @endforeach
+           
+        </div>
+
+       
+        <div class="">
+
+             <div class='category-grid'>
+            @foreach($find_side_post as $post)
+           
+           <div>
+            <a href="/blogs/{{ $post->id }}" class="link-white">
+             <img class="post-image" src="{{ $post->image }}" >
+             <div class='story-width'>
+            <h4 class='category-label'>{{ $post->category->name }}</h4>
+            <h3 class='story-title'>{{ substr($post->title, 0, 40) }}...</h3>
+            <p class='meta'>{{$post->author}} | {{$post->created_at->format('F j, Y') }}</p>
+             </a> 
+             </div>
+          
+           </div>
+         
+            @endforeach
+        </div>
+
+        </div>
+
+        <a href="/category/{{$category->id}}" class="more-link"><h3 class="more-heading">MORE STARTUP <img src="https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2026/01/tc2-more.png" alt="" width='25' height='25' class='more-icon'></h3></a>
+    </section>
+
+
+    <!-- FinTech -->
+     <h3 class='section-title'>FinTech</h3>
+         <section class="category-section">
+        <div class="category-feature">
+            @foreach ($find_post2 as $post)
+          <a href="/blogs/{{ $post->id }}" class="link-white">
+                <img class='category-feature-image' src="{{$post->image}}" alt="">
+                <div>
+                    <h4 class='category-label'>{{ $post->category->name }}</h4>
+                    <h5 class='story-title'>{{ substr($post->title, 0, 50) }}...</h5>
+                     <p class='meta'>{{$post->author}} | {{$post->created_at->format('F j, Y') }}</p>
+                </div>
+                 </a>
+            @endforeach
+           
+        </div>
+
+       
+        <div class="">
+
+             <div class='category-grid'>
+               
+            @foreach($find_side_post2 as $post)
+          
+           <div>
+            <a href="/blogs/{{ $post->id }}" class="link-white">
+             <img class="post-image" src="{{ $post->image }}" >
+             <div class='story-width'>
+            <h4 class='category-label'>{{ $post->category->name }}</h4>
+            <h3 class='story-title'>{{ substr($post->title, 0, 40) }}...</h3>
+            <p class='meta'>{{$post->author}} | {{$post->created_at->format('F j, Y') }}</p>
+             </a>
+             </div>
+          
+           </div>
+           
+            @endforeach
+        </div>
+
+        </div>
+
+        <a href="/category/{{$category2->id}}" class="more-link"><h3 class="more-heading">MORE FINTECH <img src="https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2026/01/tc2-more.png" alt="" width='25' height='25' class='more-icon'></h3></a>
+    </section>
+
+   <!-- Banking -->
+     <h3 class='section-title'>Banking</h3>
+         <section class="category-section">
+        <div class="category-feature">
+            @foreach ($find_post3 as $post)
+            <a href="/blogs/{{ $post->id }}" class="link-white">
+            
+                <img class='category-feature-image' src="{{$post->image}}" alt="">
+                <div>
+                    <h4 class='category-label'>{{ $post->category->name }}</h4>
+                    <h5 class='story-title'>{{ substr($post->title, 0, 50) }}...</h5>
+                     <p class='meta'>{{$post->author}} | {{$post->created_at->format('F j, Y') }}</p>
+                </div>
+                </a>
+            @endforeach
+           
+        </div>
+
+       
+        <div class="">
+
+             <div class='category-grid'>
+               
+            @foreach($find_side_post3 as $post)
+            
+           <div>
+            <a href="/blogs/{{ $post->id }}" class="link-white">
+             <img class="post-image" src="{{ $post->image }}" >
+             <div class='story-width'>
+            <h4 class='category-label'>{{ $post->category->name }}</h4>
+            <h3 class='story-title'>{{ substr($post->title, 0, 40) }}...</h3>
+            <p class='meta'>{{$post->author}} | {{$post->created_at->format('F j, Y') }}</p>
+             </a>
+             </div>
+          
+           </div>
+          
+            @endforeach
+        </div>
+
+        </div>
+
+        <a href="/category/{{$category3->id}}" class="more-link"><h3 class="more-heading">MORE BANKING <img src="https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2026/01/tc2-more.png" alt="" width='25' height='25' class='more-icon'></h3></a>
+    </section>
+
+    
+
+    <!-- Companies -->
+     <h3 class='section-title'>Companies</h3>
+         <section class="category-section">
+        <div class="category-feature">
+            @foreach ($find_post4 as $post)
+          <a href="/blogs/{{ $post->id }}" class="link-white">
+                <img class='category-feature-image' src="{{$post->image}}" alt="">
+                <div>
+                    <h4 class='category-label'>{{ $post->category->name }}</h4>
+                    <h5 class='story-title'>{{ substr($post->title, 0, 50) }}...</h5>
+                     <p class='meta'>{{$post->author}} | {{$post->created_at->format('F j, Y') }}</p>
+                </div>
+                 </a>
+            @endforeach
+           
+        </div>
+
+       
+        <div class="">
+
+             <div class='category-grid'>
+               
+            @foreach($find_side_post4 as $post)
+          
+           <div>
+            <a href="/blogs/{{ $post->id }}" class="link-white">
+             <img class="post-image" src="{{ $post->image }}" >
+             <div class='story-width'>
+            <h4 class='category-label'>{{ $post->category->name }}</h4>
+            <h3 class='story-title'>{{ substr($post->title, 0, 40) }}...</h3>
+            <p class='meta'>{{$post->author}} | {{$post->created_at->format('F j, Y') }}</p>
+             </a>
+             </div>
+          
+           </div>
+           
+            @endforeach
+        </div>
+
+        </div>
+
+        <a href="/category/{{$category4->id}}" class="more-link"><h3 class="more-heading">MORE COMPANIES <img src="https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2026/01/tc2-more.png" alt="" width='25' height='25' class='more-icon'></h3></a>
+    </section>
+     
+
+
+    <!-- Features -->
+     <h3 class='section-title'>Features</h3>
+         <section class="category-section">
+        <div class="category-feature">
+            @foreach ($find_post5 as $post)
+           <a href="/blogs/{{ $post->id }}" class="link-white">
+                <img class='category-feature-image' src="{{$post->image}}" alt="">
+                <div>
+                    <h4 class='category-label'>{{ $post->category->name }}</h4>
+                    <h5 class='story-title'>{{ substr($post->title, 0, 50) }}...</h5>
+                     <p class='meta'>{{$post->author}} | {{$post->created_at->format('F j, Y') }}</p>
+                </div>
+            @endforeach
+           </a>
+        </div>
+
+       
+        <div class="">
+
+             <div class='category-grid'>
+               
+            @foreach($find_side_post5 as $post)
+           
+           <div>
+            <a href="/blogs/{{ $post->id }}" class="link-white">
+             <img class="post-image" src="{{ $post->image }}" >
+             <div class='story-width'>
+            <h4 class='category-label'>{{ $post->category->name }}</h4>
+            <h3 class='story-title'>{{ substr($post->title, 0, 40) }}...</h3>
+            <p class='meta'>{{$post->author}} | {{$post->created_at->format('F j, Y') }}</p>
+             </a>
+             </div>
+          
+           </div>
+         
+            @endforeach
+        </div>
+
+        </div>
+
+        <a href="/category/{{$category5->id}}" class="more-link"><h3 class="more-heading">MORE FEATURES <img src="https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2026/01/tc2-more.png" alt="" width='25' height='25' class='more-icon'></h3></a>
+    </section>
+     
+
+    <div class="banner-wrap">
+        <img src="https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2026/03/large_newsletter_banner.jpg" alt="">
+    </div>
+
+
+    <footer class="site-footer">
+        <div>
+            <img src='https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2025/11/tc-logo-3-300x67-1.png' width='180' height='40' alt='TechCabal Logo'>
+            <p class='footer-text'>
+                TechCabal is a future-focused publication that speaks to African innovation and technology in depth
+            </p>
+        </div>
+        <div>
+            <h4 class='footer-heading'>Follow us</h4>
+           
+                <i class='fa-brands fa-twitter footer-social-icon'></i>
+                <i class='fa-brands fa-linkedin footer-social-icon'></i>
+                <i class='fa-brands fa-tiktok footer-social-icon'></i>
+                <i class='fa-brands fa-whatsapp footer-social-icon'></i>
+                <i class='fa-brands fa-facebook footer-social-icon'></i>
+                <i class='fa-brands fa-instagram footer-social-icon'></i>
+               
+             
+               <div class='footer-brand-row'>
+                 <img class='bcm-logo' src='https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2026/03/bcm-logo@2x.png'>
+                  <p class='footer-text'>Copyright ©2025. All rights reserved. Privacy & Terms.</p>
+               </div>
+        </div>
+    </footer>
+
+    <!-- Menu Overlay -->
+    <div class="menu-overlay" id="menuOverlay">
+        <span class="menu-close" id="closeMenu">&#x2715;</span>
+
+        <div class="menu-content">
+
+            <!-- LEFT: logo / search / toggle / socials -->
+            <div class="menu-left">
+                <img src="https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2025/11/tc-logo-3-300x67-1.png"
+                     width="180" height="40" alt="TechCabal Logo" class="menu-logo">
+
+                <p class="menu-search-label">Search</p>
+                <div class="menu-search-box">
+                    <input type="text" placeholder="" id="menuSearchInput">
+                    <i class="fas fa-search menu-search-icon"></i>
+                </div>
+
+                <div class="theme-toggle" id="themeToggle">
+                    <div class="toggle-icon active" id="dark">
+                        <img src="https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2026/03/moon.png" alt="Dark mode" width="16" height="16">
+                    </div>
+                    <div class="toggle-icon" id="light">
+                        <img src="https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2026/03/sun.png" alt="Light mode" width="16" height="16">
+                    </div>
+                </div>
+
+                <hr class="menu-divider">
+
+                <div class="menu-socials-container">
+                    <span class="menu-follow-us">Follow us</span>
+                    <div class="menu-socials">
+                        <svg width="16" height="16" viewBox="0 0 24 24" aria-label="X / Twitter">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                        <i class="fa-brands fa-linkedin"></i>
+                        <i class="fa-brands fa-tiktok"></i>
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <i class="fa-brands fa-facebook"></i>
+                        <i class="fa-brands fa-instagram"></i>
+                        <i class="fa-brands fa-youtube"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: nav columns + bottom links -->
+            <div class="menu-right">
+                <div class="menu-links-grid">
+
+                    <!-- Column 1: Flagships -->
+                    <div class="menu-column">
+                        <span class="menu-col-title">Flagships</span>
+                        <ul class="menu-list">
+                            <li><a href="#">Ask An Investor</a></li>
+                            <li><a href="#">Center Stage</a></li>
+                            <li><a href="#">My Life In Tech</a></li>
+                            <li><a href="#">Factsheet</a></li>
+                            <li><a href="#">Digital Nomads</a></li>
+                            <li><a href="#">The BackEnd</a></li>
+                            <li><a href="#">Web3</a></li>
+                            <li><a href="#">Quick Fire</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 2: Newsletters -->
+                    <div class="menu-column">
+                        <span class="menu-col-title">Newsletters</span>
+                        <ul class="menu-list">
+                            <li><a href="#">TC Daily</a></li>
+                            <li><a href="#">Entering Tech</a></li>
+                            <li><a href="#">The Next Wave</a></li>
+                            <li><a href="#">TC Weekender</a></li>
+                            <li><a href="#">Francophone Weekly</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 3: standalone links -->
+                    <div class="menu-column highlighted-column">
+                        <a href="#" class="menu-col-title">Events</a>
+                        <a href="#" class="menu-col-title">Reports</a>
+                        <a href="#" class="menu-col-title">TC Insights</a>
+                        <a href="#" class="menu-col-title">Video</a>
+                    </div>
+
+                </div>
+
+                <!-- <hr class="menu-right-divider"> -->
+
+                <div class="menu-bottom-links">
+                    <a href="#">About</a>
+                    <a href="#">Advertise</a>
+                    <a href="#">Tech Women Lagos</a>
+                    <a href="#">Editorial Policies</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+   
+</body>
+</html>

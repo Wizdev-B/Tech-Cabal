@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css'>
+    <style>
+        .menu{
+            display: grid;
+            grid-template-columns: repeat(2, auto);
+            margin-top: 6rem;
+            margin-left: 4rem;
+            width: 80%;
+        }
+
+        .nest {
+            display: flex;
+            gap: 1rem;
+        }
+
+        li {
+            list-style-type: none;
+        }
+        .cats {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .search {
+            width: 300px;
+            height: 40px;
+            border-radius: 8px;
+             border-bottom: 0.8px solid #4A3541;
+            padding: 1rem;
+            display: block;
+        }
+
+        .toggle {
+            border: 1px solid #4A3541 ;
+            width: 60px;
+            height: 30px;
+            margin-top: 1rem;
+            background-color: white;
+            padding: 2px;
+            border-radius: 8px;
+            display: flex;
+        }
+
+        button {
+            border: none;
+            background-color: white;
+            display: inline;
+        }
+
+        .container-1 {
+            padding-bottom: 10rem;
+            width: 70%;
+            height: 100%;
+        }
+
+        .brand {
+            border-bottom: 2px solid #EC2913;
+            height: 100%;
+        }
+
+        .container-2 {
+            width: 70%;
+        }
+
+        .nest {
+             border-bottom: 2px solid #EC2913;
+             height: 100%;
+             cursor: pointer;
+             display: flex;
+             gap: 2rem;
+        }
+
+        .follow {
+           display: inline;
+           margin-right: 2rem;
+           font-size: 1.5rem;
+        }
+
+        .fa {
+            gap: 1rem;
+            margin-top: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .red {
+            color: #EC2913;
+        }
+
+        .list-1 {
+            line-height: 1.3rem;
+        }
+        .list-2 {
+            line-height: 1.3rem;
+        }
+    </style>
+</head>
+<body>
+    <section class="menu">
+        <div class="container-1">
+            <div class="brand">
+                <img src="https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2025/11/tc-logo-3-300x67-1.png" width="180" height="40" alt="TechCabal Logo">
+         <label for="search">
+            <input type="search" class="search">
+            <p class="toggle">
+                <button>
+                     <img src="https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2026/03/moon.png" alt="" width="20px" height="20px">
+                </button>
+               <button>
+                <img src="https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2026/03/sun.png" alt="" width="20px" height="20px">
+                </button>
+            </p>
+            </div>
+            <h5 class="follow">Follow us</h5>
+            <div class="fa">
+
+            
+            <i class="fa-brands fa-twitter red"></i>
+            <i class="fa-brands fa-linkedin red"></i>
+            <i class="fa-brands fa-tiktok red"></i>
+            <i class="fa-brands fa-whatsapp red"></i>
+            <i class="fa-brands fa-facebook red"></i>
+            <i class="fa-brands fa-instagram red"></i>
+            <i class="fa-brands fa-youtube red"></i>
+
+            </div>
+           
+            </div>
+        <div class="container-2">
+            <div class="nest">
+                 <div class="list-1">
+                 <h4 class="red">Follow us</h4>
+                <li>Flagships</li>
+                <li>Ask An Investor</li>
+                <li>Center Stage</li>
+                <li>My Life In Tech</li>
+                <li>Factsheet</li>
+                <li>Digital Nomads</li>
+                <li>The BackEnd</li>
+                <li>Web3</li>
+                <li>Quick Fire</li>
+
+            </div>
+
+            <div class="list-2">
+                <h4 class="red">Newsletters</h4>
+                <li>TC Daily</li>
+                <li>Entering Tech</li>
+                <li>Blockchain</li>
+                <li>The Next Wave</li>
+                <li>TC Weekender</li>
+                <li>Francophone Weekly</li>
+            </div>
+
+            <div class="list-3">
+                <h4 class="red">Events</h4>
+                <h4 class="red">Reports</h4>
+                <h4 class="red">TC Insights</h4>
+                <h4 class="red">Video</h4>
+            </div>
+
+            </div>
+
+           <div class="cats">
+           <h4 class="red">About</h4>
+           <h4 class="red">Advertise</h4>
+           <h4 class="red">Tech Women Lagos</h4>
+           <h4 class="red">Editorial Policies</h4>
+           </div>
+
+            </div>
+    </section>
+</body>
+</html>
